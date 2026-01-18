@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Component Equipment | Solusi Elektronik & Code Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Custom styles for the company website */
+        .company-header-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .company-text-gradient {
+            background-image: linear-gradient(to right, #3b82f6, #06b6d4, #10b981); /* Blue, Cyan, Emerald */
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent; /* Fallback for unsupported browsers */
+        }
+        .company-nav-link:hover {
+            color: #38bdf8; /* Sky-500 */
+            border-bottom: 2px solid #38bdf8;
+        }
+
+        /* Custom styles for the Code Editor */
+        #code-editor-section {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 80px); /* Adjust based on nav height */
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            font-family: 'Roboto Mono', monospace;
+        }
+        .editor-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            border-top: 1px solid #333;
+        }
+        .editor-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #333;
+        }
+        .editor-panel:last-child {
+            border-right: none;
+        }
+        .editor-label {
+            background-color: #2a2a2a;
+            padding: 8px 15px;
+            font-size: 0.8em;
+            text-transform: uppercase;
+            color: #888;
+            border-bottom: 1px solid #333;
+        }
+        textarea.code-input {
+            flex: 1;
+            background-color: #252526; /* VS Code dark background */
+            color: #d4d4d4;
+            font-family: 'Roboto Mono', monospace;
+            padding: 10px 15px;
+            border: none;
+            resize: none;
+            font-size: 14px;
+            line-height: 1.5;
+            outline: none;
+            caret-color: #00ff88; /* Green cursor */
+        }
+        #output-frame {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff; /* White background for output */
+            border: none;
+        }
+
+        /* Responsive adjustments for editor */
+        @media (max-width: 768px) {
+            .editor-container {
+                flex-direction: column;
+            }
+            .editor-panel {
+                width: 100% !important;
+                border-right: none;
+                border-bottom: 1px solid #333;
+            }
+            .editor-panel:last-child {
+                border-bottom: none;
+            }
+            textarea.code-input {
+                min-height: 150px; /* Minimum height for mobile textareas */
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <nav class="flex justify-between items-center px-6 md:px-10 py-4 bg-slate-800 border-b border-slate-700 sticky top-0 z-50 shadow-lg">
+        <a href="#company-home" class="text-2xl font-bold company-text-gradient">
+            COMPONENT <span class="text-slate-400 font-light text-lg italic">EQUIPMENT</span>
+        </a>
+        <div class="hidden md:flex space-x-8 text-lg font-medium">
+            <a href="#company-home" class="company-nav-link transition duration-300 pb-1">Beranda</a>
+            <a href="#company-products" class="company-nav-link transition duration-300 pb-1">Produk</a>
+            <a href="#code-editor-section" class="company-nav-link transition duration-300 pb-1">Editor Kode</a>
+            <a href="#company-contact" class="company-nav-link transition duration-300 pb-1">Kontak</a>
+        </div>
+        <a href="#" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 rounded-full font-semibold transition shadow-md">Minta Penawaran</a>
+        <button class="md:hidden text-white text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </nav>
+
+    <section id="company-home" class="company-header-gradient py-20 px-6 md:px-10 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/clean-textile.png')] opacity-10"></div>
+        <div class="relative z-10">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-4 leading-tight company-text-gradient">
+                Inovasi di Setiap Komponen
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-8">
+                Component Equipment adalah mitra terpercaya Anda dalam penyediaan komponen elektronik presisi tinggi dan solusi industri inovatif.
+            </p>
+            <div class="flex justify-center flex-wrap gap-6 mb-12">
+                <div class="bg-slate-800 bg-opacity-70 backdrop-blur-sm p-5 rounded-xl border border-slate-700 w-full sm:w-56 text-center shadow-lg transform hover:scale-105 transition duration-300">
+                    <i class="fas fa-microchip text-blue-400 text-4xl mb-3"></i>
+                    <h3 class="font-bold text-lg">Semikonduktor</h3>
+                    <p class="text-gray-400 text-sm">IC, Mikrokontroler, Sensor</p>
+                </div>
+                <div class="bg-slate-800 bg-opacity-70 backdrop-blur-sm p-5 rounded-xl border border-slate-700 w-full sm:w-56 text-center shadow-lg transform hover:scale-105 transition duration-300">
+                    <i class="fas fa-industry text-emerald-400 text-4xl mb-3"></i>
+                    <h3 class="font-bold text-lg">Otomasi Industri</h3>
+                    <p class="text-gray-400 text-sm">Sistem Kontrol, Robotika</p>
+                </div>
+                <div class="bg-slate-800 bg-opacity-70 backdrop-blur-sm p-5 rounded-xl border border-slate-700 w-full sm:w-56 text-center shadow-lg transform hover:scale-105 transition duration-300">
+                    <i class="fas fa-cogs text-cyan-400 text-4xl mb-3"></i>
+                    <h3 class="font-bold text-lg">Peralatan Produksi</h3>
+                    <p class="text-gray-400 text-sm">Mesin SMT, Alat Uji</p>
+                </div>
+            </div>
+            <a href="#company-products" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-bold text-lg transition duration-300 shadow-xl">
+                Jelajahi Produk Kami
+            </a>
+        </div>
+    </section>
+
+    <section id="company-products" class="py-20 px-6 md:px-10 bg-slate-900">
+        <h2 class="text-4xl font-bold text-center mb-12 company-text-gradient">Produk & Solusi Unggulan</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl mx-auto">
+            <div class="bg-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                <img src="https://via.placeholder.com/400x250/0f172a/60a5fa?text=Semikonduktor" alt="Semikonduktor" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-3 text-blue-400">Komponen Semikonduktor</h3>
+                    <p class="text-gray-300">Berbagai jenis IC, mikrokontroler, transistor, dan dioda dari produsen terkemuka dunia.</p>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                <img src="https://via.placeholder.com/400x250/0f172a/34d399?text=Alat+Uji" alt="Alat Uji" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-3 text-emerald-400">Peralatan Uji & Pengukuran</h3>
+                    <p class="text-gray-300">Oscilloscope, multimeter presisi, generator sinyal, dan alat uji PCB canggih.</p>
+                </div>
+            </div>
+            <div class="bg-slate-800 rounded-xl shadow-lg border border-slate-700 overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                <img src="https://via.placeholder.com/400x250/0f172a/22d3ee?text=Solusi+IoT" alt="Solusi IoT" class="w-full h-48 object-cover">
+                <div class="p-6">
+                    <h3 class="text-2xl font-semibold mb-3 text-cyan-400">Solusi IoT & Konektivitas</h3>
+                    <p class="text-gray-300">Modul Wi-Fi, Bluetooth, LoRa, dan perangkat gateway untuk ekosistem IoT Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="company-contact" class="py-20 px-6 md:px-10 bg-slate-800 border-t border-slate-700">
+        <h2 class="text-4xl font-bold text-center mb-12 company-text-gradient">Hubungi Kami</h2>
+        <div class="max-w-3xl mx-auto bg-slate-900 p-8 rounded-xl shadow-xl border border-slate-700">
+            <form action="#" method="POST" class="grid grid-cols-1 gap-6">
+                <div>
+                    <label for="name" class="block text-gray-400 text-sm font-bold mb-2">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label for="email" class="block text-gray-400 text-sm font-bold mb-2">Email</label>
+                    <input type="email" id="email" name="email" class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                </div>
+                <div>
+                    <label for="company" class="block text-gray-400 text-sm font-bold mb-2">Nama Perusahaan (Opsional)</label>
+                    <input type="text" id="company" name="company" class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label for="message" class="block text-gray-400 text-sm font-bold mb-2">Pesan Anda</label>
+                    <textarea id="message" name="message" rows="5" class="w-full p-3 rounded-lg bg-slate-700 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-blue-500" required></textarea>
+                </div>
+                <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-full font-bold text-lg transition duration-300 shadow-xl self-start">
+                    Kirim Pesan
+                </button>
+            </form>
+            <div class="mt-10 text-center text-gray-400">
+                <p class="mb-2"><i class="fas fa-map-marker-alt text-blue-400 mr-2"></i> Jl. Inovasi No. 123, Kota Elektronika, Indonesia</p>
+                <p class="mb-2"><i class="fas fa-phone-alt text-emerald-400 mr-2"></i> +62 812 3456 7890</p>
+                <p><i class="fas fa-envelope text-cyan-400 mr-2"></i> info@componentequipment.com</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="code-editor-section">
+        <div class="toolbar flex justify-between items-center px-4 py-3 bg-slate-800 border-b border-slate-700 text-blue-400 text-lg font-bold">
+            <span>CE Code Playground</span>
+            <button onclick="runCode()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-1 rounded-full text-sm transition">
+                <i class="fas fa-play mr-2"></i>Run Code
+            </button>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-panel">
+                <div class="editor-label">HTML</div>
+                <textarea id="html-code" class="code-input" placeholder=""></textarea>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="editor-label">CSS</div>
+                <textarea id="css-code" class="code-input" placeholder="/* Tulis CSS di sini */"></textarea>
+            </div>
+            
+            <div class="editor-panel">
+                <div class="editor-label">JavaScript</div>
+                <textarea id="js-code" class="code-input" placeholder="// Tulis JavaScript di sini"></textarea>
+            </div>
+
+            <div class="editor-panel w-full md:w-1/2"> <div class="editor-label">Output</div>
+                <iframe id="output-frame"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-gray-500 py-8 text-center border-t border-slate-700">
+        <p>&copy; 2024 Component Equipment. All rights reserved.</p>
+        <div class="flex justify-center space-x-4 mt-4">
+            <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="hover:text-blue-400 transition"><i class="fab fa-instagram"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // JavaScript for Code Editor Functionality
+        function runCode() {
+            const html = document.getElementById("html-code").value;
+            const css = "<style>" + document.getElementById("css-code").value + "</style>";
+            const js = document.getElementById("js-code").value;
+            const outputFrame = document.getElementById("output-frame").contentWindow.document;
+
+            outputFrame.open();
+            outputFrame.write(html + css + "<script>" + js + "<\/script>");
+            outputFrame.close();
+        }
+
+        // Run code automatically on input (debounce for performance)
+        let timeout;
+        document.querySelectorAll('.code-input').forEach(el => {
+            el.addEventListener('keyup', () => {
+                clearTimeout(timeout);
+                timeout = setTimeout(runCode, 500); // Wait 500ms after last keypress
+            });
+        });
+
+        // Initial run when page loads
+        document.addEventListener('DOMContentLoaded', runCode);
+    </script>
+</body>
+</html>
